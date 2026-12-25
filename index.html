@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3b2e">
+<title>صافي — هل منتجك رابح فعلاً؟</title>
+<meta name="description" content="احسب ربحك الحقيقي في الدفع عند الاستلام بعد المرتجعات والإعلانات والشحن.">
+<style>
+:root{--ink:#0f1f19;--muted:#5d7067;--line:#e3eae6;--bg:#f6f8f7;--brand:#0b3b2e;--accent:#12845a;--lime:#c8f169}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+a{color:inherit}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem}
+.mark{width:36px;height:36px;border-radius:11px;background:var(--lime);color:var(--brand);display:grid;place-items:center}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 22px;background:var(--lime);color:var(--brand);transition:.15s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.sm{padding:7px 14px;font-size:.88rem}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff55}
+.hero{background:radial-gradient(circle at 15% 20%,#1a6b50,transparent 45%),var(--brand);color:#fff;padding-bottom:72px}
+.hg{display:grid;gap:36px;grid-template-columns:minmax(0,1fr);align-items:center;padding-top:26px}
+@media(min-width:880px){.hg{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.tag{display:inline-block;background:#ffffff1a;border-radius:99px;padding:4px 14px;font-size:.85rem}
+h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.25;margin:16px 0}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{font-size:1.1rem;opacity:.85;max-width:480px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.calc{background:#fff;color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 30px 60px -25px #000a}
+.calc h2{margin:0 0 12px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+label{font-size:.78rem;font-weight:600;color:var(--muted)}
+input{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;font:inherit;font-weight:600;color:var(--ink);background:#fbfcfb;outline:none}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #12845a22}
+#res{margin-top:14px;padding:14px;border-radius:14px;text-align:center;font-weight:800;font-size:1.15rem}
+.calc small{display:block;margin-top:10px;color:var(--muted);font-size:.74rem}
+section.s{padding:64px 0}
+.s h2{font-size:clamp(1.5rem,4vw,2rem);text-align:center;margin:0 0 8px}
+.s>.wrap>p{text-align:center;color:var(--muted);margin:0 auto 32px;max-width:560px}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:12px 0 4px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.ic{width:42px;height:42px;border-radius:12px;background:#e6f4ec;color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:1.15rem}
+.alt{background:#fff;border-block:1px solid var(--line)}
+.alt .card{background:var(--bg)}
+.demo{max-width:720px;margin:auto;background:linear-gradient(150deg,#0b3b2e,#11523f);color:#fff;border-radius:22px;padding:26px}
+.demo .big{font-size:2.6rem;font-weight:800;line-height:1.3}
+.bars div{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:.85rem;margin-top:9px}
+.bars i{height:9px;border-radius:9px;background:#e8b04b;display:block}
+.bars span:last-child{text-align:end}
+.price{max-width:440px;margin:auto;text-align:center;border:2px solid var(--accent);box-shadow:0 24px 50px -30px #0b3b2e}
+.price .amount{font-size:3.4rem;font-weight:800;line-height:1.3}
+.price ul{list-style:none;padding:0;text-align:start;margin:16px 0 22px}
+.price li{padding:8px 0;border-top:1px solid var(--line)}
+.price li::before{content:"✓";color:var(--accent);font-weight:800;margin-inline-end:10px}
+.price .btn{display:block;background:var(--accent);color:#fff}
+#unset{color:#8a5a00;font-size:.82rem}
+details{max-width:720px;margin:0 auto 10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:8px 0 0}
+footer{background:var(--brand);color:#fff;text-align:center;padding:48px 20px}
+footer h2{margin:0 0 18px}
+footer small{display:block;margin-top:26px;opacity:.6}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <span class="logo"><span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span>صافي</span>
+      <select id="lang" aria-label="Language" style="margin-inline-start:auto;margin-inline-end:10px;padding:6px 10px;border-radius:10px;border:0;font:inherit;font-size:.85rem"></select><a class="btn sm" href="#pricing">احصل عليه</a>
+    </nav>
+    <div class="hg">
+      <div>
+        <span class="tag">لتجار الدفع عند الاستلام</span>
+        <h1>المبيعات كثيرة…<br><em>بس وين الربح؟</em></h1>
+        <p class="lead">المرتجعات وأجرة الشحن والإعلانات ممكن تخلّي منتج «ماشي» يخسّرك. صافي بيحسبلك الحقيقة من أرقامك أنت، قبل ما تزيد الميزانية.</p>
+        <div class="row"><a class="btn" href="#pricing">النسخة الكاملة</a><a class="btn ghost" href="#inside">شو بداخلها؟</a></div>
+      </div>
+      <div class="calc">
+        <h2>جرّب الحساب السريع مجاناً</h2>
+        <div class="grid">
+          <label>سعر البيع<input id="p" type="number" min="0" value="25"></label>
+          <label>تكلفة المنتج<input id="c" type="number" min="0" value="6"></label>
+          <label>أجرة التوصيل<input id="s" type="number" min="0" value="3"></label>
+          <label>أجرة الراجع<input id="r" type="number" min="0" value="1.5"></label>
+          <label>إعلان لكل طلب مؤكد<input id="a" type="number" min="0" value="3"></label>
+          <label>نسبة التسليم %<input id="d" type="number" min="0" max="100" value="75"></label>
+        </div>
+        <div id="res" aria-live="polite"></div>
+        <small>حساب مبسّط: لا يشمل التغليف والتلف والعمولات والمصاريف الثابتة.</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="s">
+  <div class="wrap">
+    <h2>ثلاث أشياء بتاكل ربحك</h2>
+    <p>ولا وحدة منها بتبين لما تعدّ المبيعات بس.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">↩</div><h3>الطلبات الراجعة</h3><p>بتدفع أجرة رجعة وتغليف، وأحياناً بتخسر القطعة نفسها.</p></div>
+      <div class="card"><div class="ic">◎</div><h3>الإعلان على طلب ما وصل</h3><p>دفعت ثمن كل طلب وارد، حتى اللي ما تأكد أو ما انستلم.</p></div>
+      <div class="card"><div class="ic">+</div><h3>المصاريف الصغيرة</h3><p>تأكيد وتغليف وعمولة تحصيل ومصاريف ثابتة، بتتجمع.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="inside">
+  <div class="wrap">
+    <h2>صورة كاملة بشاشة وحدة</h2>
+    <p>مثال تجريبي: 100 طلب وارد، سعر 25، تكلفة 6، تأكيد 70% وتسليم 75%.</p>
+    <div class="demo">
+      <div>صافي الربح</div>
+      <div class="big" dir="ltr">562.25 JOD</div>
+      <div>هامش 42.8% من مبيعات محصّلة 1,312.5</div>
+      <div class="bars">
+        <div><span>البضاعة</span><span><i style="width:100%"></i></span><span>325.5</span></div>
+        <div><span>الشحن والتغليف</span><span><i style="width:63%"></i></span><span>204.75</span></div>
+        <div><span>الإعلانات</span><span><i style="width:61%"></i></span><span>200</span></div>
+        <div><span>أخرى</span><span><i style="width:6%"></i></span><span>20</span></div>
+      </div>
+    </div>
+    <div class="cards" style="margin-top:24px">
+      <div class="card"><div class="ic">≡</div><h3>حدود التعادل</h3><p>أقصى تكلفة إعلان، وأقل سعر بيع، وأقل نسبة تسليم بدون خسارة.</p></div>
+      <div class="card"><div class="ic">⇆</div><h3>مقارنة منتجاتك</h3><p>احفظها وشوف مين الرابح ومين الخاسر، مرتبين حسب الربح.</p></div>
+      <div class="card"><div class="ic">⤓</div><h3>تصدير ونسخ احتياطي</h3><p>ملف لـ Excel ونسخة احتياطية لبياناتك اللي بتضل على جهازك.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="pricing">
+  <div class="wrap">
+    <h2>دفعة واحدة، بدون اشتراك</h2>
+    <p>النسخة الكاملة من صافي.</p>
+    <div class="card price">
+      <div class="amount" id="price" dir="ltr"></div>
+      <ul>
+        <li>كل التكاليف محسوبة</li>
+        <li>حدود التعادل ومؤشر «ماذا لو»</li>
+        <li>حفظ المنتجات ومقارنتها وتصديرها</li>
+        <li>من المتصفح بدون تسجيل (الأفضل على الكمبيوتر)</li>
+      </ul>
+      <a class="btn" id="buy" href="#pricing" target="_blank" rel="noopener">اطلب النسخة الكاملة</a>
+      <p id="paynote" hidden>الدفع يتم على صفحة Gumroad الآمنة، بالبطاقة أو PayPal. بيانات بطاقتك لا تمر عبر هذا الموقع.</p>
+      <p id="wa" hidden>ما بتقدر تدفع أونلاين؟ <a target="_blank" rel="noopener">اطلب عبر واتساب</a></p>
+      <p id="unset" hidden>⚠️ (للمالك) لم يتم ضبط رابط الدفع أو رقم واتساب بعد.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <h2>أسئلة متكررة</h2>
+    <p>قبل ما تطلب.</p>
+    <details><summary>كيف أستلم التطبيق؟</summary><p>بعد الدفع تنزّل ملف التطبيق من Gumroad وتفتحه بالمتصفح. الأفضل استخدامه على الكمبيوتر.</p></details>
+    <details><summary>هل يضمن لي الربح؟</summary><p>لا. هو يحسب من أرقامك أنت، حتى تقرر وأنت شايف.</p></details>
+    <details><summary>وين بتنحفظ بياناتي؟</summary><p>على جهازك فقط. لهيك خذ نسخة احتياطية من وقت لآخر.</p></details>
+    <details><summary>هل لازم يكون عندي متجر إلكتروني؟</summary><p>لا. بتدخل أرقامك يدوياً، وما بيحتاج ربط مع أي متجر.</p></details>
+  </div>
+</section>
+
+<footer>
+  <h2>اعرف ربحك قبل ما تزيد الإعلان</h2>
+  <a class="btn" href="#pricing">احصل على صافي</a>
+  <small>النتائج تقديرية ومبنية على الأرقام التي تدخلها.</small>
+</footer>
+
+<script>
+// ===== Languages: Arabic text is the key; values are [en, fr, es] =====
+const LANGS={ar:'العربية',en:'English',fr:'Français',es:'Español'};
+let LANG='';
+try{LANG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('safi.lang')||''}catch(e){}
+if(!Object.hasOwn(LANGS,LANG)){const n=(navigator.language||'en').slice(0,2);LANG=Object.hasOwn(LANGS,n)?n:'en'}
+const t=s=>{const v=LANG!=='ar'&&Object.hasOwn(D,s)&&D[s];return v?v[['en','fr','es'].indexOf(LANG)]:s};
+function translatePage(){
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  document.title=t(document.title);
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  for(let n;n=w.nextNode();){const s=n.nodeValue.trim();if(s&&t(s)!==s)n.nodeValue=n.nodeValue.replace(s,()=>t(s))}
+  document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>['placeholder','aria-label'].forEach(a=>{if(el.hasAttribute(a))el.setAttribute(a,t(el.getAttribute(a)))}));
+  const sel=document.getElementById('lang');
+  sel.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');sel.value=LANG;
+  sel.onchange=()=>{try{localStorage.setItem('safi.lang',sel.value)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',sel.value);location.href=u};
+}
+const D={
+'صافي':['Safi','Safi','Safi'],
+'صافي — هل منتجك رابح فعلاً؟':['Safi — Is your product really profitable?','Safi — Votre produit est-il vraiment rentable ?','Safi — ¿Tu producto es realmente rentable?'],
+'احصل عليه':['Get it','L’obtenir','Conseguir'],
+'لتجار الدفع عند الاستلام':['For cash-on-delivery sellers','Pour les vendeurs en paiement à la livraison','Para vendedores de pago contra entrega'],
+'المبيعات كثيرة…':['Lots of orders…','Beaucoup de commandes…','Muchos pedidos…'],
+'بس وين الربح؟':['but where’s the profit?','mais où est le profit ?','¿pero dónde está la ganancia?'],
+'المرتجعات وأجرة الشحن والإعلانات ممكن تخلّي منتج «ماشي» يخسّرك. صافي بيحسبلك الحقيقة من أرقامك أنت، قبل ما تزيد الميزانية.':['Returns, shipping fees and ads can turn a “best seller” into a loss. Safi shows the truth from your own numbers, before you raise the budget.','Retours, livraison et publicité peuvent transformer un produit qui se vend en perte. Safi vous montre la réalité avec vos chiffres, avant d’augmenter le budget.','Devoluciones, envíos y anuncios pueden convertir un producto “que se vende” en pérdida. Safi te muestra la verdad con tus cifras, antes de subir el presupuesto.'],
+'النسخة الكاملة':['Full version','Version complète','Versión completa'],
+'شو بداخلها؟':['What’s inside?','Que contient-elle ?','¿Qué incluye?'],
+'جرّب الحساب السريع مجاناً':['Try the free quick calculator','Essayez le calcul rapide gratuit','Prueba el cálculo rápido gratis'],
+'سعر البيع':['Selling price','Prix de vente','Precio de venta'],
+'تكلفة المنتج':['Product cost','Coût du produit','Costo del producto'],
+'أجرة التوصيل':['Delivery fee','Frais de livraison','Costo de envío'],
+'أجرة الراجع':['Return fee','Frais de retour','Costo de devolución'],
+'إعلان لكل طلب مؤكد':['Ads per confirmed order','Pub par commande confirmée','Anuncio por pedido confirmado'],
+'نسبة التسليم %':['Delivery rate %','Taux de livraison %','Tasa de entrega %'],
+'حساب مبسّط: لا يشمل التغليف والتلف والعمولات والمصاريف الثابتة.':['Simplified: excludes packaging, damage, fees and fixed costs.','Simplifié : sans emballage, casse, commissions ni frais fixes.','Simplificado: sin empaque, daños, comisiones ni gastos fijos.'],
+'ثلاث أشياء بتاكل ربحك':['Three things eat your profit','Trois choses mangent votre profit','Tres cosas se comen tu ganancia'],
+'ولا وحدة منها بتبين لما تعدّ المبيعات بس.':['None of them show up when you only count sales.','Aucune n’apparaît quand on ne compte que les ventes.','Ninguna aparece si solo cuentas las ventas.'],
+'الطلبات الراجعة':['Returned orders','Les retours','Las devoluciones'],
+'بتدفع أجرة رجعة وتغليف، وأحياناً بتخسر القطعة نفسها.':['You pay return and packaging fees, and sometimes lose the item.','Vous payez retour et emballage, et perdez parfois l’article.','Pagas el retorno y el empaque, y a veces pierdes el artículo.'],
+'الإعلان على طلب ما وصل':['Ads on undelivered orders','La pub sur des colis non livrés','Anuncios en pedidos no entregados'],
+'دفعت ثمن كل طلب وارد، حتى اللي ما تأكد أو ما انستلم.':['You paid for every lead, even unconfirmed or refused ones.','Vous avez payé chaque commande, même refusée.','Pagaste cada pedido, incluso los rechazados.'],
+'المصاريف الصغيرة':['Small expenses','Les petits frais','Los gastos pequeños'],
+'تأكيد وتغليف وعمولة تحصيل ومصاريف ثابتة، بتتجمع.':['Confirmation, packaging, COD fees and fixed costs add up.','Confirmation, emballage, commission et frais fixes s’accumulent.','Confirmación, empaque, comisión y gastos fijos se acumulan.'],
+'صورة كاملة بشاشة وحدة':['The full picture on one screen','Tout sur un seul écran','Todo en una sola pantalla'],
+'مثال تجريبي: 100 طلب وارد، سعر 25، تكلفة 6، تأكيد 70% وتسليم 75%.':['Sample: 100 orders, price 25, cost 6, 70% confirmed, 75% delivered.','Exemple : 100 commandes, prix 25, coût 6, 70 % confirmées, 75 % livrées.','Ejemplo: 100 pedidos, precio 25, costo 6, 70 % confirmados, 75 % entregados.'],
+'صافي الربح':['Net profit','Bénéfice net','Ganancia neta'],
+'هامش 42.8% من مبيعات محصّلة 1,312.5':['42.8% margin on 1,312.5 collected','Marge de 42,8 % sur 1 312,5 encaissés','Margen 42,8 % sobre 1.312,5 cobrados'],
+'البضاعة':['Goods','Produits','Productos'],
+'الشحن والتغليف':['Shipping and packaging','Livraison et emballage','Envío y empaque'],
+'الإعلانات':['Ads','Publicité','Anuncios'],
+'أخرى':['Other','Autres','Otros'],
+'حدود التعادل':['Break-even limits','Seuils de rentabilité','Puntos de equilibrio'],
+'أقصى تكلفة إعلان، وأقل سعر بيع، وأقل نسبة تسليم بدون خسارة.':['Max ad cost, minimum price and minimum delivery rate without losing.','Pub maximale, prix minimal et taux de livraison minimal sans perte.','Anuncio máximo, precio mínimo y entrega mínima sin perder.'],
+'مقارنة منتجاتك':['Compare products','Comparez vos produits','Compara productos'],
+'احفظها وشوف مين الرابح ومين الخاسر، مرتبين حسب الربح.':['Save them and see winners and losers, sorted by profit.','Enregistrez-les et voyez les gagnants et perdants.','Guárdalos y mira cuáles ganan y cuáles pierden.'],
+'تصدير ونسخ احتياطي':['Export and backup','Export et sauvegarde','Exportar y respaldar'],
+'ملف لـ Excel ونسخة احتياطية لبياناتك اللي بتضل على جهازك.':['An Excel file and a backup of data that stays on your device.','Un fichier Excel et une sauvegarde ; vos données restent chez vous.','Archivo para Excel y respaldo; tus datos quedan en tu dispositivo.'],
+'دفعة واحدة، بدون اشتراك':['One payment, no subscription','Un seul paiement, sans abonnement','Un solo pago, sin suscripción'],
+'النسخة الكاملة من صافي.':['The full version of Safi.','La version complète de Safi.','La versión completa de Safi.'],
+'كل التكاليف محسوبة':['Every cost counted','Tous les coûts comptés','Todos los costos incluidos'],
+'حدود التعادل ومؤشر «ماذا لو»':['Break-even limits and “what if” slider','Seuils et simulateur « et si »','Equilibrio y simulador “qué pasa si”'],
+'حفظ المنتجات ومقارنتها وتصديرها':['Save, compare and export products','Enregistrer, comparer, exporter','Guardar, comparar y exportar'],
+'من المتصفح بدون تسجيل (الأفضل على الكمبيوتر)':['Runs in your browser, no sign-up (best on a computer)','Dans le navigateur, sans inscription (de préférence sur ordinateur)','En el navegador, sin registro (mejor en ordenador)'],
+'اطلب النسخة الكاملة':['Order the full version','Commander la version complète','Pedir la versión completa'],
+'ادفع واستلم النسخة الكاملة':['Pay and get the full version','Payer et recevoir la version complète','Pagar y recibir la versión completa'],
+'الدفع يتم على صفحة Gumroad الآمنة، بالبطاقة أو PayPal. بيانات بطاقتك لا تمر عبر هذا الموقع.':['Payment happens on Gumroad’s secure page, by card or PayPal. Your card details never pass through this site.','Paiement sur la page sécurisée de Gumroad, par carte ou PayPal. Vos données bancaires ne passent pas par ce site.','El pago se hace en la página segura de Gumroad, con tarjeta o PayPal. Los datos de tu tarjeta no pasan por este sitio.'],
+'ما بتقدر تدفع أونلاين؟':['Can’t pay online?','Impossible de payer en ligne ?','¿No puedes pagar en línea?'],
+'اطلب عبر واتساب':['Order via WhatsApp','Commander sur WhatsApp','Pedir por WhatsApp'],
+'أسئلة متكررة':['FAQ','Questions fréquentes','Preguntas frecuentes'],
+'قبل ما تطلب.':['Before you order.','Avant de commander.','Antes de pedir.'],
+'كيف أستلم التطبيق؟':['How do I get the app?','Comment recevoir l’application ?','¿Cómo recibo la aplicación?'],
+'بعد الدفع تنزّل ملف التطبيق من Gumroad وتفتحه بالمتصفح. الأفضل استخدامه على الكمبيوتر.':['After payment you download the app file from Gumroad and open it in your browser. Best used on a computer.','Après paiement, téléchargez le fichier sur Gumroad et ouvrez-le dans votre navigateur. De préférence sur ordinateur.','Tras el pago descargas el archivo desde Gumroad y lo abres en tu navegador. Mejor en un ordenador.'],
+'هل يضمن لي الربح؟':['Does it guarantee profit?','Garantit-il un profit ?','¿Garantiza ganancias?'],
+'لا. هو يحسب من أرقامك أنت، حتى تقرر وأنت شايف.':['No. It calculates from your numbers so you decide with clear eyes.','Non. Il calcule à partir de vos chiffres pour décider en connaissance de cause.','No. Calcula con tus cifras para que decidas con claridad.'],
+'وين بتنحفظ بياناتي؟':['Where is my data stored?','Où sont mes données ?','¿Dónde se guardan mis datos?'],
+'على جهازك فقط. لهيك خذ نسخة احتياطية من وقت لآخر.':['Only on your device, so back it up from time to time.','Uniquement sur votre appareil ; sauvegardez de temps en temps.','Solo en tu dispositivo; haz copias de vez en cuando.'],
+'هل لازم يكون عندي متجر إلكتروني؟':['Do I need an online store?','Faut-il une boutique en ligne ?','¿Necesito una tienda en línea?'],
+'لا. بتدخل أرقامك يدوياً، وما بيحتاج ربط مع أي متجر.':['No. You type your numbers; no store connection needed.','Non. Vous saisissez vos chiffres, sans connexion à une boutique.','No. Escribes tus cifras; no se conecta a ninguna tienda.'],
+'اعرف ربحك قبل ما تزيد الإعلان':['Know your profit before raising ad spend','Connaissez votre profit avant d’augmenter la pub','Conoce tu ganancia antes de subir los anuncios'],
+'احصل على صافي':['Get Safi','Obtenir Safi','Conseguir Safi'],
+'النتائج تقديرية ومبنية على الأرقام التي تدخلها.':['Results are estimates based on the numbers you enter.','Résultats estimés à partir de vos chiffres.','Resultados estimados según tus cifras.'],
+'ربحك':['Your profit','Votre profit','Tu ganancia'],
+'خسارتك':['Your loss','Votre perte','Tu pérdida'],
+'لكل طلب مؤكد:':['per confirmed order:','par commande confirmée :','por pedido confirmado:'],
+'مرحبا، بدي النسخة الكاملة من صافي':['Hi, I want the full version of Safi','Bonjour, je veux la version complète de Safi','Hola, quiero la versión completa de Safi']
+};
+// ===== إعدادات البيع: عدّل هذه الأسطر فقط =====
+const CONFIG={
+  whatsapp:'',      // رقمك بصيغة دولية بدون + ، مثال: 9627XXXXXXXX
+  checkoutUrl:'https://duedesk.gumroad.com/l/pfftac',   // رابط المنتج على Gumroad، مثال: https://USERNAME.gumroad.com/l/safi
+  price:'$9'
+};
+const $=id=>document.getElementById(id);
+translatePage();
+$('price').textContent=CONFIG.price;
+const wa=CONFIG.whatsapp?'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(t('مرحبا، بدي النسخة الكاملة من صافي')):'';
+if(CONFIG.checkoutUrl){
+  $('buy').href=CONFIG.checkoutUrl;$('buy').textContent=t('ادفع واستلم النسخة الكاملة');$('paynote').hidden=false;
+  if(wa){$('wa').hidden=false;$('wa').querySelector('a').href=wa}
+}else if(wa)$('buy').href=wa;
+else{$('unset').hidden=false;$('buy').onclick=e=>e.preventDefault()}
+function calc(){
+  const v=id=>Math.max(0,Number($(id).value)||0),d=Math.min(v('d'),100)/100;
+  const per=d*(v('p')-v('c')-v('s'))-(1-d)*v('r')-v('a');
+  $('res').textContent=t(per<0?'خسارتك':'ربحك')+' '+t('لكل طلب مؤكد:')+' '+Math.abs(per).toFixed(2);
+  $('res').style.cssText=per<0?'background:#fde0dd;color:#9b1c12':'background:#e6f7d0;color:#1c4a05';
+}
+document.querySelectorAll('input').forEach(i=>i.oninput=calc);calc();
+</script>
+</body>
+</html>
